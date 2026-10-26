@@ -24,9 +24,9 @@ namespace LibARMP.UnitTests
         public void u8_v1()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            Assert.AreEqual((byte)32, armp.GetMainTable().GetEntry(1).GetValueFromColumn("u8")); //value
-            Assert.AreEqual((byte)0, armp.GetMainTable().GetEntry(2).GetValueFromColumn("u8")); //min
-            Assert.AreEqual((byte)255, armp.GetMainTable().GetEntry(3).GetValueFromColumn("u8")); //max
+            Assert.AreEqual((byte)32, armp.GetMainTable().GetEntry(1).GetValue("u8")); //value
+            Assert.AreEqual((byte)0, armp.GetMainTable().GetEntry(2).GetValue("u8")); //min
+            Assert.AreEqual((byte)255, armp.GetMainTable().GetEntry(3).GetValue("u8")); //max
         }
 
 
@@ -34,9 +34,9 @@ namespace LibARMP.UnitTests
         public void u16_v1()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            Assert.AreEqual((UInt16)800, armp.GetMainTable().GetEntry(1).GetValueFromColumn("u16")); //value
-            Assert.AreEqual((UInt16)0, armp.GetMainTable().GetEntry(2).GetValueFromColumn("u16")); //min
-            Assert.AreEqual((UInt16)65535, armp.GetMainTable().GetEntry(3).GetValueFromColumn("u16")); //max
+            Assert.AreEqual((UInt16)800, armp.GetMainTable().GetEntry(1).GetValue("u16")); //value
+            Assert.AreEqual((UInt16)0, armp.GetMainTable().GetEntry(2).GetValue("u16")); //min
+            Assert.AreEqual((UInt16)65535, armp.GetMainTable().GetEntry(3).GetValue("u16")); //max
         }
 
 
@@ -44,9 +44,9 @@ namespace LibARMP.UnitTests
         public void u32_v1()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            Assert.AreEqual((uint)12345678, armp.GetMainTable().GetEntry(1).GetValueFromColumn("u32")); //value
-            Assert.AreEqual((uint)0, armp.GetMainTable().GetEntry(2).GetValueFromColumn("u32")); //min
-            Assert.AreEqual((uint)4294967295, armp.GetMainTable().GetEntry(3).GetValueFromColumn("u32")); //max
+            Assert.AreEqual((uint)12345678, armp.GetMainTable().GetEntry(1).GetValue("u32")); //value
+            Assert.AreEqual((uint)0, armp.GetMainTable().GetEntry(2).GetValue("u32")); //min
+            Assert.AreEqual((uint)4294967295, armp.GetMainTable().GetEntry(3).GetValue("u32")); //max
         }
 
 
@@ -54,9 +54,9 @@ namespace LibARMP.UnitTests
         public void u64_v1()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            Assert.AreEqual((UInt64)1000000000000, armp.GetMainTable().GetEntry(1).GetValueFromColumn("u64")); //value
-            Assert.AreEqual((UInt64)0, armp.GetMainTable().GetEntry(2).GetValueFromColumn("u64")); //min
-            Assert.AreEqual((UInt64)18446744073709551615, armp.GetMainTable().GetEntry(3).GetValueFromColumn("u64")); //max
+            Assert.AreEqual((UInt64)1000000000000, armp.GetMainTable().GetEntry(1).GetValue("u64")); //value
+            Assert.AreEqual((UInt64)0, armp.GetMainTable().GetEntry(2).GetValue("u64")); //min
+            Assert.AreEqual((UInt64)18446744073709551615, armp.GetMainTable().GetEntry(3).GetValue("u64")); //max
         }
 
 
@@ -64,9 +64,9 @@ namespace LibARMP.UnitTests
         public void s8_v1()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            Assert.AreEqual((sbyte)(-32), armp.GetMainTable().GetEntry(1).GetValueFromColumn("s8")); //value
-            Assert.AreEqual((sbyte)(-128), armp.GetMainTable().GetEntry(2).GetValueFromColumn("s8")); //min
-            Assert.AreEqual((sbyte)127, armp.GetMainTable().GetEntry(3).GetValueFromColumn("s8")); //max
+            Assert.AreEqual((sbyte)(-32), armp.GetMainTable().GetEntry(1).GetValue("s8")); //value
+            Assert.AreEqual((sbyte)(-128), armp.GetMainTable().GetEntry(2).GetValue("s8")); //min
+            Assert.AreEqual((sbyte)127, armp.GetMainTable().GetEntry(3).GetValue("s8")); //max
         }
 
 
@@ -74,9 +74,9 @@ namespace LibARMP.UnitTests
         public void s16_v1()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            Assert.AreEqual((Int16)(-800), armp.GetMainTable().GetEntry(1).GetValueFromColumn("s16")); //value
-            Assert.AreEqual((Int16)(-32768), armp.GetMainTable().GetEntry(2).GetValueFromColumn("s16")); //min
-            Assert.AreEqual((Int16)32767, armp.GetMainTable().GetEntry(3).GetValueFromColumn("s16")); //max
+            Assert.AreEqual((Int16)(-800), armp.GetMainTable().GetEntry(1).GetValue("s16")); //value
+            Assert.AreEqual((Int16)(-32768), armp.GetMainTable().GetEntry(2).GetValue("s16")); //min
+            Assert.AreEqual((Int16)32767, armp.GetMainTable().GetEntry(3).GetValue("s16")); //max
         }
 
 
@@ -84,9 +84,9 @@ namespace LibARMP.UnitTests
         public void s32_v1()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            Assert.AreEqual((Int32)(-12345678), armp.GetMainTable().GetEntry(1).GetValueFromColumn("s32")); //value
-            Assert.AreEqual((Int32)(-2147483648), armp.GetMainTable().GetEntry(2).GetValueFromColumn("s32")); //min
-            Assert.AreEqual((Int32)2147483647, armp.GetMainTable().GetEntry(3).GetValueFromColumn("s32")); //max
+            Assert.AreEqual((Int32)(-12345678), armp.GetMainTable().GetEntry(1).GetValue("s32")); //value
+            Assert.AreEqual((Int32)(-2147483648), armp.GetMainTable().GetEntry(2).GetValue("s32")); //min
+            Assert.AreEqual((Int32)2147483647, armp.GetMainTable().GetEntry(3).GetValue("s32")); //max
         }
 
 
@@ -94,9 +94,9 @@ namespace LibARMP.UnitTests
         public void s64_v1()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            Assert.AreEqual((Int64)(-1000000000000), armp.GetMainTable().GetEntry(1).GetValueFromColumn("s64")); //value
-            Assert.AreEqual((Int64)(-9223372036854770000), armp.GetMainTable().GetEntry(2).GetValueFromColumn("s64")); //min
-            Assert.AreEqual((Int64)9223372036854770000, armp.GetMainTable().GetEntry(3).GetValueFromColumn("s64")); //max
+            Assert.AreEqual((Int64)(-1000000000000), armp.GetMainTable().GetEntry(1).GetValue("s64")); //value
+            Assert.AreEqual((Int64)(-9223372036854770000), armp.GetMainTable().GetEntry(2).GetValue("s64")); //min
+            Assert.AreEqual((Int64)9223372036854770000, armp.GetMainTable().GetEntry(3).GetValue("s64")); //max
         }
 
 
@@ -104,7 +104,7 @@ namespace LibARMP.UnitTests
         public void f32_v1()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            Assert.AreEqual((float)(112.6), armp.GetMainTable().GetEntry(1).GetValueFromColumn("f32")); //value
+            Assert.AreEqual((float)(112.6), armp.GetMainTable().GetEntry(1).GetValue("f32")); //value
         }
 
 
@@ -112,7 +112,7 @@ namespace LibARMP.UnitTests
         public void bool_v1()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            Assert.IsTrue((bool)armp.GetMainTable().GetEntry(1).GetValueFromColumn("bool")); //value
+            Assert.IsTrue((bool)armp.GetMainTable().GetEntry(1).GetValue("bool")); //value
         }
 
 
@@ -120,7 +120,7 @@ namespace LibARMP.UnitTests
         public void string_v1()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            Assert.AreEqual("test_string", armp.GetMainTable().GetEntry(1).GetValueFromColumn("string")); //value
+            Assert.AreEqual("test_string", armp.GetMainTable().GetEntry(1).GetValue("string")); //value
         }
 
 
@@ -128,8 +128,8 @@ namespace LibARMP.UnitTests
         public void table_v1()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            ArmpTable table = (ArmpTable)armp.GetMainTable().GetEntry(1).GetValueFromColumn("table");
-            Assert.AreEqual((UInt64)1234567891011121314, table.GetEntry(1).GetValueFromColumn("u64"));
+            ArmpTable table = (ArmpTable)armp.GetMainTable().GetEntry(1).GetValue("table");
+            Assert.AreEqual((UInt64)1234567891011121314, table.GetEntry(1).GetValue("u64"));
         }
 
 
@@ -218,9 +218,9 @@ namespace LibARMP.UnitTests
         public void u8_v2ModeColumn()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            Assert.AreEqual((byte)32, armp.GetMainTable().GetEntry(1).GetValueFromColumn("u8_")); //value
-            Assert.AreEqual((byte)0, armp.GetMainTable().GetEntry(2).GetValueFromColumn("u8_")); //min
-            Assert.AreEqual((byte)255, armp.GetMainTable().GetEntry(3).GetValueFromColumn("u8_")); //max
+            Assert.AreEqual((byte)32, armp.GetMainTable().GetEntry(1).GetValue("u8_")); //value
+            Assert.AreEqual((byte)0, armp.GetMainTable().GetEntry(2).GetValue("u8_")); //min
+            Assert.AreEqual((byte)255, armp.GetMainTable().GetEntry(3).GetValue("u8_")); //max
         }
 
 
@@ -228,9 +228,9 @@ namespace LibARMP.UnitTests
         public void u16_v2ModeColumn()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            Assert.AreEqual((UInt16)800, armp.GetMainTable().GetEntry(1).GetValueFromColumn("u16_")); //value
-            Assert.AreEqual((UInt16)0, armp.GetMainTable().GetEntry(2).GetValueFromColumn("u16_")); //min
-            Assert.AreEqual((UInt16)65535, armp.GetMainTable().GetEntry(3).GetValueFromColumn("u16_")); //max
+            Assert.AreEqual((UInt16)800, armp.GetMainTable().GetEntry(1).GetValue("u16_")); //value
+            Assert.AreEqual((UInt16)0, armp.GetMainTable().GetEntry(2).GetValue("u16_")); //min
+            Assert.AreEqual((UInt16)65535, armp.GetMainTable().GetEntry(3).GetValue("u16_")); //max
         }
 
 
@@ -238,9 +238,9 @@ namespace LibARMP.UnitTests
         public void u32_v2ModeColumn()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            Assert.AreEqual((uint)12345678, armp.GetMainTable().GetEntry(1).GetValueFromColumn("u32_")); //value
-            Assert.AreEqual((uint)0, armp.GetMainTable().GetEntry(2).GetValueFromColumn("u32_")); //min
-            Assert.AreEqual((uint)4294967295, armp.GetMainTable().GetEntry(3).GetValueFromColumn("u32_")); //max
+            Assert.AreEqual((uint)12345678, armp.GetMainTable().GetEntry(1).GetValue("u32_")); //value
+            Assert.AreEqual((uint)0, armp.GetMainTable().GetEntry(2).GetValue("u32_")); //min
+            Assert.AreEqual((uint)4294967295, armp.GetMainTable().GetEntry(3).GetValue("u32_")); //max
         }
 
 
@@ -248,9 +248,9 @@ namespace LibARMP.UnitTests
         public void u64_v2ModeColumn()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            Assert.AreEqual((UInt64)1000000000000, armp.GetMainTable().GetEntry(1).GetValueFromColumn("u64_")); //value
-            Assert.AreEqual((UInt64)0, armp.GetMainTable().GetEntry(2).GetValueFromColumn("u64_")); //min
-            Assert.AreEqual((UInt64)18446744073709551615, armp.GetMainTable().GetEntry(3).GetValueFromColumn("u64_")); //max
+            Assert.AreEqual((UInt64)1000000000000, armp.GetMainTable().GetEntry(1).GetValue("u64_")); //value
+            Assert.AreEqual((UInt64)0, armp.GetMainTable().GetEntry(2).GetValue("u64_")); //min
+            Assert.AreEqual((UInt64)18446744073709551615, armp.GetMainTable().GetEntry(3).GetValue("u64_")); //max
         }
 
 
@@ -258,9 +258,9 @@ namespace LibARMP.UnitTests
         public void s8_v2ModeColumn()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            Assert.AreEqual((sbyte)(-32), armp.GetMainTable().GetEntry(1).GetValueFromColumn("s8_")); //value
-            Assert.AreEqual((sbyte)(-128), armp.GetMainTable().GetEntry(2).GetValueFromColumn("s8_")); //min
-            Assert.AreEqual((sbyte)127, armp.GetMainTable().GetEntry(3).GetValueFromColumn("s8_")); //max
+            Assert.AreEqual((sbyte)(-32), armp.GetMainTable().GetEntry(1).GetValue("s8_")); //value
+            Assert.AreEqual((sbyte)(-128), armp.GetMainTable().GetEntry(2).GetValue("s8_")); //min
+            Assert.AreEqual((sbyte)127, armp.GetMainTable().GetEntry(3).GetValue("s8_")); //max
         }
 
 
@@ -268,9 +268,9 @@ namespace LibARMP.UnitTests
         public void s16_v2ModeColumn()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            Assert.AreEqual((Int16)(-800), armp.GetMainTable().GetEntry(1).GetValueFromColumn("s16_")); //value
-            Assert.AreEqual((Int16)(-32768), armp.GetMainTable().GetEntry(2).GetValueFromColumn("s16_")); //min
-            Assert.AreEqual((Int16)32767, armp.GetMainTable().GetEntry(3).GetValueFromColumn("s16_")); //max
+            Assert.AreEqual((Int16)(-800), armp.GetMainTable().GetEntry(1).GetValue("s16_")); //value
+            Assert.AreEqual((Int16)(-32768), armp.GetMainTable().GetEntry(2).GetValue("s16_")); //min
+            Assert.AreEqual((Int16)32767, armp.GetMainTable().GetEntry(3).GetValue("s16_")); //max
         }
 
 
@@ -278,9 +278,9 @@ namespace LibARMP.UnitTests
         public void s32_v2ModeColumn()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            Assert.AreEqual((Int32)(-12345678), armp.GetMainTable().GetEntry(1).GetValueFromColumn("s32_")); //value
-            Assert.AreEqual((Int32)(-2147483648), armp.GetMainTable().GetEntry(2).GetValueFromColumn("s32_")); //min
-            Assert.AreEqual((Int32)2147483647, armp.GetMainTable().GetEntry(3).GetValueFromColumn("s32_")); //max
+            Assert.AreEqual((Int32)(-12345678), armp.GetMainTable().GetEntry(1).GetValue("s32_")); //value
+            Assert.AreEqual((Int32)(-2147483648), armp.GetMainTable().GetEntry(2).GetValue("s32_")); //min
+            Assert.AreEqual((Int32)2147483647, armp.GetMainTable().GetEntry(3).GetValue("s32_")); //max
         }
 
 
@@ -288,9 +288,9 @@ namespace LibARMP.UnitTests
         public void s64_v2ModeColumn()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            Assert.AreEqual((Int64)(-1000000000000), armp.GetMainTable().GetEntry(1).GetValueFromColumn("s64_")); //value
-            Assert.AreEqual((Int64)(-9223372036854770000), armp.GetMainTable().GetEntry(2).GetValueFromColumn("s64_")); //min
-            Assert.AreEqual((Int64)9223372036854770000, armp.GetMainTable().GetEntry(3).GetValueFromColumn("s64_")); //max
+            Assert.AreEqual((Int64)(-1000000000000), armp.GetMainTable().GetEntry(1).GetValue("s64_")); //value
+            Assert.AreEqual((Int64)(-9223372036854770000), armp.GetMainTable().GetEntry(2).GetValue("s64_")); //min
+            Assert.AreEqual((Int64)9223372036854770000, armp.GetMainTable().GetEntry(3).GetValue("s64_")); //max
         }
 
 
@@ -298,7 +298,7 @@ namespace LibARMP.UnitTests
         public void f32_v2ModeColumn()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            Assert.AreEqual((float)(112.6), armp.GetMainTable().GetEntry(1).GetValueFromColumn("f32_")); //value
+            Assert.AreEqual((float)(112.6), armp.GetMainTable().GetEntry(1).GetValue("f32_")); //value
         }
 
 
@@ -306,7 +306,7 @@ namespace LibARMP.UnitTests
         public void f64_v2ModeColumn()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            Assert.AreEqual((double)(123.8888), armp.GetMainTable().GetEntry(1).GetValueFromColumn("f64_")); //value
+            Assert.AreEqual((double)(123.8888), armp.GetMainTable().GetEntry(1).GetValue("f64_")); //value
         }
 
 
@@ -314,7 +314,7 @@ namespace LibARMP.UnitTests
         public void bool_v2ModeColumn()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            Assert.IsFalse((bool)armp.GetMainTable().GetEntry(1).GetValueFromColumn("bool_")); //value
+            Assert.IsFalse((bool)armp.GetMainTable().GetEntry(1).GetValue("bool_")); //value
         }
 
 
@@ -322,7 +322,7 @@ namespace LibARMP.UnitTests
         public void string_v2ModeColumn()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            Assert.AreEqual("a", armp.GetMainTable().GetEntry(1).GetValueFromColumn("string")); //value
+            Assert.AreEqual("a", armp.GetMainTable().GetEntry(1).GetValue("string")); //value
         }
 
 
@@ -330,8 +330,8 @@ namespace LibARMP.UnitTests
         public void table_v2ModeColumn()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            ArmpTable table = (ArmpTable)armp.GetMainTable().GetEntry(1).GetValueFromColumn("table");
-            Assert.AreEqual((byte)64, table.GetEntry(2).GetValueFromColumn("u8"));
+            ArmpTable table = (ArmpTable)armp.GetMainTable().GetEntry(1).GetValue("table");
+            Assert.AreEqual((byte)64, table.GetEntry(2).GetValue("u8"));
         }
 
 
@@ -385,9 +385,9 @@ namespace LibARMP.UnitTests
         public void u8_v2ModeStructured()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            Assert.AreEqual((byte)32, armp.GetMainTable().GetEntry(1).GetValueFromColumn("u8_")); //value
-            Assert.AreEqual((byte)0, armp.GetMainTable().GetEntry(2).GetValueFromColumn("u8_")); //min
-            Assert.AreEqual((byte)255, armp.GetMainTable().GetEntry(3).GetValueFromColumn("u8_")); //max
+            Assert.AreEqual((byte)32, armp.GetMainTable().GetEntry(1).GetValue("u8_")); //value
+            Assert.AreEqual((byte)0, armp.GetMainTable().GetEntry(2).GetValue("u8_")); //min
+            Assert.AreEqual((byte)255, armp.GetMainTable().GetEntry(3).GetValue("u8_")); //max
         }
 
 
@@ -395,9 +395,9 @@ namespace LibARMP.UnitTests
         public void u16_v2ModeStructured()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            Assert.AreEqual((UInt16)800, armp.GetMainTable().GetEntry(1).GetValueFromColumn("u16_")); //value
-            Assert.AreEqual((UInt16)0, armp.GetMainTable().GetEntry(2).GetValueFromColumn("u16_")); //min
-            Assert.AreEqual((UInt16)65535, armp.GetMainTable().GetEntry(3).GetValueFromColumn("u16_")); //max
+            Assert.AreEqual((UInt16)800, armp.GetMainTable().GetEntry(1).GetValue("u16_")); //value
+            Assert.AreEqual((UInt16)0, armp.GetMainTable().GetEntry(2).GetValue("u16_")); //min
+            Assert.AreEqual((UInt16)65535, armp.GetMainTable().GetEntry(3).GetValue("u16_")); //max
         }
 
 
@@ -405,9 +405,9 @@ namespace LibARMP.UnitTests
         public void u32_v2ModeStructured()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            Assert.AreEqual((uint)12345678, armp.GetMainTable().GetEntry(1).GetValueFromColumn("u32_")); //value
-            Assert.AreEqual((uint)0, armp.GetMainTable().GetEntry(2).GetValueFromColumn("u32_")); //min
-            Assert.AreEqual((uint)4294967295, armp.GetMainTable().GetEntry(3).GetValueFromColumn("u32_")); //max
+            Assert.AreEqual((uint)12345678, armp.GetMainTable().GetEntry(1).GetValue("u32_")); //value
+            Assert.AreEqual((uint)0, armp.GetMainTable().GetEntry(2).GetValue("u32_")); //min
+            Assert.AreEqual((uint)4294967295, armp.GetMainTable().GetEntry(3).GetValue("u32_")); //max
         }
 
 
@@ -415,9 +415,9 @@ namespace LibARMP.UnitTests
         public void u64_v2ModeStructured()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            Assert.AreEqual((UInt64)1000000000000, armp.GetMainTable().GetEntry(1).GetValueFromColumn("u64_")); //value
-            Assert.AreEqual((UInt64)0, armp.GetMainTable().GetEntry(2).GetValueFromColumn("u64_")); //min
-            Assert.AreEqual((UInt64)18446744073709551615, armp.GetMainTable().GetEntry(3).GetValueFromColumn("u64_")); //max
+            Assert.AreEqual((UInt64)1000000000000, armp.GetMainTable().GetEntry(1).GetValue("u64_")); //value
+            Assert.AreEqual((UInt64)0, armp.GetMainTable().GetEntry(2).GetValue("u64_")); //min
+            Assert.AreEqual((UInt64)18446744073709551615, armp.GetMainTable().GetEntry(3).GetValue("u64_")); //max
         }
 
 
@@ -425,9 +425,9 @@ namespace LibARMP.UnitTests
         public void s8_v2ModeStructured()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            Assert.AreEqual((sbyte)(-32), armp.GetMainTable().GetEntry(1).GetValueFromColumn("s8_")); //value
-            Assert.AreEqual((sbyte)(-128), armp.GetMainTable().GetEntry(2).GetValueFromColumn("s8_")); //min
-            Assert.AreEqual((sbyte)127, armp.GetMainTable().GetEntry(3).GetValueFromColumn("s8_")); //max
+            Assert.AreEqual((sbyte)(-32), armp.GetMainTable().GetEntry(1).GetValue("s8_")); //value
+            Assert.AreEqual((sbyte)(-128), armp.GetMainTable().GetEntry(2).GetValue("s8_")); //min
+            Assert.AreEqual((sbyte)127, armp.GetMainTable().GetEntry(3).GetValue("s8_")); //max
         }
 
 
@@ -435,9 +435,9 @@ namespace LibARMP.UnitTests
         public void s16_v2ModeStructured()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            Assert.AreEqual((Int16)(-800), armp.GetMainTable().GetEntry(1).GetValueFromColumn("s16_")); //value
-            Assert.AreEqual((Int16)(-32768), armp.GetMainTable().GetEntry(2).GetValueFromColumn("s16_")); //min
-            Assert.AreEqual((Int16)32767, armp.GetMainTable().GetEntry(3).GetValueFromColumn("s16_")); //max
+            Assert.AreEqual((Int16)(-800), armp.GetMainTable().GetEntry(1).GetValue("s16_")); //value
+            Assert.AreEqual((Int16)(-32768), armp.GetMainTable().GetEntry(2).GetValue("s16_")); //min
+            Assert.AreEqual((Int16)32767, armp.GetMainTable().GetEntry(3).GetValue("s16_")); //max
         }
 
 
@@ -445,9 +445,9 @@ namespace LibARMP.UnitTests
         public void s32_v2ModeStructured()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            Assert.AreEqual((Int32)(-12345678), armp.GetMainTable().GetEntry(1).GetValueFromColumn("s32_")); //value
-            Assert.AreEqual((Int32)(-2147483648), armp.GetMainTable().GetEntry(2).GetValueFromColumn("s32_")); //min
-            Assert.AreEqual((Int32)2147483647, armp.GetMainTable().GetEntry(3).GetValueFromColumn("s32_")); //max
+            Assert.AreEqual((Int32)(-12345678), armp.GetMainTable().GetEntry(1).GetValue("s32_")); //value
+            Assert.AreEqual((Int32)(-2147483648), armp.GetMainTable().GetEntry(2).GetValue("s32_")); //min
+            Assert.AreEqual((Int32)2147483647, armp.GetMainTable().GetEntry(3).GetValue("s32_")); //max
         }
 
 
@@ -455,9 +455,9 @@ namespace LibARMP.UnitTests
         public void s64_v2ModeStructured()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            Assert.AreEqual((Int64)(-1000000000000), armp.GetMainTable().GetEntry(1).GetValueFromColumn("s64_")); //value
-            Assert.AreEqual((Int64)(-9223372036854770000), armp.GetMainTable().GetEntry(2).GetValueFromColumn("s64_")); //min
-            Assert.AreEqual((Int64)9223372036854770000, armp.GetMainTable().GetEntry(3).GetValueFromColumn("s64_")); //max
+            Assert.AreEqual((Int64)(-1000000000000), armp.GetMainTable().GetEntry(1).GetValue("s64_")); //value
+            Assert.AreEqual((Int64)(-9223372036854770000), armp.GetMainTable().GetEntry(2).GetValue("s64_")); //min
+            Assert.AreEqual((Int64)9223372036854770000, armp.GetMainTable().GetEntry(3).GetValue("s64_")); //max
         }
 
 
@@ -465,7 +465,7 @@ namespace LibARMP.UnitTests
         public void f32_v2ModeStructured()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            Assert.AreEqual((float)(112.6), armp.GetMainTable().GetEntry(1).GetValueFromColumn("f32_")); //value
+            Assert.AreEqual((float)(112.6), armp.GetMainTable().GetEntry(1).GetValue("f32_")); //value
         }
 
 
@@ -473,7 +473,7 @@ namespace LibARMP.UnitTests
         public void f64_v2ModeStructured()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            Assert.AreEqual((double)(123.8888), armp.GetMainTable().GetEntry(1).GetValueFromColumn("f64_")); //value
+            Assert.AreEqual((double)(123.8888), armp.GetMainTable().GetEntry(1).GetValue("f64_")); //value
         }
 
 
@@ -482,9 +482,9 @@ namespace LibARMP.UnitTests
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
             ArmpEntry entry = armp.GetMainTable().GetEntry(1);
-            Console.WriteLine("value: " +entry.GetValueFromColumn("bool_"));
+            Console.WriteLine("value: " +entry.GetValue("bool_"));
             Console.WriteLine("type: " + armp.GetMainTable().GetColumn("bool_").GetDataType());
-            Assert.IsFalse(armp.GetMainTable().GetEntry(1).GetValueFromColumn<bool>("bool_")); //value
+            Assert.IsFalse(armp.GetMainTable().GetEntry(1).GetValue<bool>("bool_")); //value
         }
 
 
@@ -492,7 +492,7 @@ namespace LibARMP.UnitTests
         public void string_v2ModeStructured()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            Assert.AreEqual("a", armp.GetMainTable().GetEntry(1).GetValueFromColumn("string")); //value
+            Assert.AreEqual("a", armp.GetMainTable().GetEntry(1).GetValue("string")); //value
         }
 
 
@@ -500,8 +500,8 @@ namespace LibARMP.UnitTests
         public void table_v2ModeStructured()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            ArmpTable table = (ArmpTable)armp.GetMainTable().GetEntry(1).GetValueFromColumn("table");
-            Assert.AreEqual((byte)64, table.GetEntry(2).GetValueFromColumn("u8"));
+            ArmpTable table = (ArmpTable)armp.GetMainTable().GetEntry(1).GetValue("table");
+            Assert.AreEqual((byte)64, table.GetEntry(2).GetValue("u8"));
         }
 
 

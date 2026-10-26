@@ -107,7 +107,7 @@ namespace LibARMP
                 {
                     if (column.Type.CSType == typeof(ArmpTable))
                     {
-                        ArmpTable original = GetValueFromColumn<ArmpTable>(column);
+                        ArmpTable original = GetValue<ArmpTable>(column);
                         if (original != null)
                         {
                             copy.Data[column.Name] = original.Copy(true);
@@ -189,7 +189,7 @@ namespace LibARMP
         {
             if (!column.Type.IsArray)
             {
-                SetValueFromColumn(column.Name, column.Type.DefaultValue);
+                SetValue(column, column.Type.DefaultValue);
             }
         }
 
@@ -257,7 +257,7 @@ namespace LibARMP
         /// Gets the value for the specified column.
         /// </summary>
         /// <param name="column">The <see cref="ArmpTableColumn"/>.</param>
-        public object GetValueFromColumn (ArmpTableColumn column)
+        public object GetValue(ArmpTableColumn column)
         {
             if (Data.ContainsKey(column.Name))
             {
@@ -294,10 +294,10 @@ namespace LibARMP
         /// <param name="columnName">The column name.</param>
         /// <exception cref="ColumnNotFoundException">The column name doesn't match any columns in the table.</exception>
         /// <exception cref="ColumnNoDataException">The column has no data.</exception>
-        public object GetValueFromColumn (string columnName)
+        public object GetValue(string columnName)
         {
             ArmpTableColumn column = ParentTable.GetColumn(columnName);
-            return GetValueFromColumn(column);
+            return GetValue(column);
         }
 
 
@@ -307,10 +307,10 @@ namespace LibARMP
         /// <param name="columnID">The column ID.</param>
         /// <exception cref="ColumnNotFoundException">The column name doesn't match any columns in the table.</exception>
         /// <exception cref="ColumnNoDataException">The column has no data.</exception>
-        public object GetValueFromColumn (uint columnID)
+        public object GetValue(uint columnID)
         {
             ArmpTableColumn column = ParentTable.GetColumn(columnID);
-            return GetValueFromColumn(column);
+            return GetValue(column);
         }
 
 
@@ -319,9 +319,9 @@ namespace LibARMP
         /// </summary>
         /// <param name="column">The <see cref="ArmpTableColumn"/>.</param>
         /// <exception cref="InvalidTypeConversionException">The column type cannot be converted to the requested type.</exception>
-        public T GetValueFromColumn<T> (ArmpTableColumn column)
+        public T GetValue<T>(ArmpTableColumn column)
         {
-            object result = GetValueFromColumn(column.Name);
+            object result = GetValue(column);
             
             try
             {
@@ -349,7 +349,7 @@ namespace LibARMP
         /// <param name="value">When this method returns, contains the value associated with the specified column, if a value is found;
         /// otherwise, the default value for the type of the value parameter. This parameter is passed uninitialized.</param>
         /// <returns><see langword="true"/> if the operation was successful, otherwise <see langword="false"/>.</returns>
-        public bool TryGetValueFromColumn<T>(ArmpTableColumn column, out T value)
+        public bool TryGetValue<T>(ArmpTableColumn column, out T value)
         {
             object valueTemp;
             if (Data.ContainsKey(column.Name))
@@ -398,10 +398,10 @@ namespace LibARMP
         /// </summary>
         /// <param name="columnName">The column name.</param>
         /// <exception cref="InvalidTypeConversionException">The column type cannot be converted to the requested type.</exception>
-        public T GetValueFromColumn<T> (string columnName)
+        public T GetValue<T>(string columnName)
         {
             ArmpTableColumn column = ParentTable.GetColumn(columnName);
-            return GetValueFromColumn<T>(column);
+            return GetValue<T>(column);
         }
 
 
@@ -412,12 +412,12 @@ namespace LibARMP
         /// <param name="value">When this method returns, contains the value associated with the specified column, if a value is found;
         /// otherwise, the default value for the type of the value parameter. This parameter is passed uninitialized.</param>
         /// <returns><see langword="true"/> if the operation was successful, otherwise <see langword="false"/>.</returns>
-        public bool TryGetValueFromColumn<T>(string columnName, out T value)
+        public bool TryGetValue<T>(string columnName, out T value)
         {
             ArmpTableColumn column;
             if (ParentTable.TryGetColumn(columnName, out column))
             {
-                return TryGetValueFromColumn<T>(column, out value);
+                return TryGetValue<T>(column, out value);
             }
             else
             {
@@ -432,10 +432,10 @@ namespace LibARMP
         /// </summary>
         /// <param name="columnID">The column index.</param>
         /// <exception cref="InvalidTypeConversionException">The column type cannot be converted to the requested type.</exception>
-        public T GetValueFromColumn<T> (uint columnID)
+        public T GetValue<T>(uint columnID)
         {
             ArmpTableColumn column = ParentTable.GetColumn(columnID);
-            return GetValueFromColumn<T>(column);
+            return GetValue<T>(column);
         }
 
 
@@ -446,12 +446,12 @@ namespace LibARMP
         /// <param name="value">When this method returns, contains the value associated with the specified column, if a value is found;
         /// otherwise, the default value for the type of the value parameter. This parameter is passed uninitialized.</param>
         /// <returns><see langword="true"/> if the operation was successful, otherwise <see langword="false"/>.</returns>
-        public bool TryGetValueFromColumn<T>(uint columnID, out T value)
+        public bool TryGetValue<T>(uint columnID, out T value)
         {
             ArmpTableColumn column;
             if (ParentTable.TryGetColumn(columnID, out column))
             {
-                return TryGetValueFromColumn<T>(column, out value);
+                return TryGetValue<T>(column, out value);
             }
             else
             {
@@ -467,7 +467,7 @@ namespace LibARMP
         /// <param name="column">The column.</param>
         /// <param name="value">The value to write. <see langword="null"/> will set the value to its default.</param>
         /// <exception cref="TypeMismatchException">The column type does not match the type of the provided object and no cast is possible.</exception>
-        public void SetValueFromColumn (ArmpTableColumn column, object value = null)
+        public void SetValue(ArmpTableColumn column, object value = null)
         {
             if (value == null)
             {
@@ -508,10 +508,10 @@ namespace LibARMP
         /// <param name="value">The value to write. <see langword="null"/> will set the value to its default.</param>
         /// <exception cref="TypeMismatchException">The column type does not match the type of the provided object and no cast is possible.</exception>
         /// <exception cref="ColumnNotFoundException">The column does not exist.</exception>
-        public void SetValueFromColumn (uint columnID, object value = null)
+        public void SetValue(uint columnID, object value = null)
         {
             ArmpTableColumn column = ParentTable.GetColumn(columnID);
-            SetValueFromColumn(column, value);
+            SetValue(column, value);
         }
 
 
@@ -522,10 +522,10 @@ namespace LibARMP
         /// <param name="value">The value to write. <see langword="null"/> will set the value to its default.</param>
         /// <exception cref="TypeMismatchException">The column type does not match the type of the provided object and no cast is possible.</exception>
         /// <exception cref="ColumnNotFoundException">The column does not exist.</exception>
-        public void SetValueFromColumn (string columnName, object value = null)
+        public void SetValue(string columnName, object value = null)
         {
             ArmpTableColumn column = ParentTable.GetColumn(columnName);
-            SetValueFromColumn(column, value);
+            SetValue(column, value);
         }
     }
 }

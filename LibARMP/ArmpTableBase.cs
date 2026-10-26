@@ -1093,7 +1093,7 @@ namespace LibARMP
             {
                 ArmpTableColumn column = ColumnNameCache[columnName];
                 ArmpEntry entry = GetEntry(id);
-                entry.SetValueFromColumn(column, value);
+                entry.SetValue(column, value);
             }
             else
             {
@@ -1200,7 +1200,7 @@ namespace LibARMP
             {
                 foreach (ArmpEntry entry in Entries)
                 {
-                    string str = entry.GetValueFromColumn<string>(column);
+                    string str = entry.GetValue<string>(column);
                     if (str == string.Empty && TableInfo.DefaultColumnID > -1) continue;
                     if (!Text.Contains(str) && str != null) Text.Add(str);
                 }
@@ -1231,11 +1231,11 @@ namespace LibARMP
                     {
                         try
                         {
-                            e.GetValueFromColumn<ArmpTable>(column);
+                            e.GetValue<ArmpTable>(column);
                         }
                         catch { continue; }
-                        if (e.GetValueFromColumn<ArmpTable>(column) != null)
-                            e.GetValueFromColumn<ArmpTable>(column).TableInfo.StorageMode = storageMode;
+                        if (e.GetValue<ArmpTable>(column) != null)
+                            e.GetValue<ArmpTable>(column).TableInfo.StorageMode = storageMode;
                     }
                 }
             }

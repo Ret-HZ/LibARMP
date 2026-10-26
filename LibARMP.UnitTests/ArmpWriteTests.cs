@@ -22,7 +22,7 @@ namespace LibARMP.UnitTests
             Assert.AreEqual(armp_new.FormatVersion, armp.FormatVersion);
             CollectionAssert.AreEqual(armp.GetMainTable().GetEntryNames(), armp_new.GetMainTable().GetEntryNames());
             CollectionAssert.AreEqual(armp.GetMainTable().GetColumnNames(), armp_new.GetMainTable().GetColumnNames());
-            Assert.AreEqual(armp.GetMainTable().GetEntry(1).GetValueFromColumn("string"), armp_new.GetMainTable().GetEntry(1).GetValueFromColumn("string"));
+            Assert.AreEqual(armp.GetMainTable().GetEntry(1).GetValue("string"), armp_new.GetMainTable().GetEntry(1).GetValue("string"));
         }
 
 
@@ -32,10 +32,10 @@ namespace LibARMP.UnitTests
             byte expectedValue = 123;
             string columnName = "u8";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -45,10 +45,10 @@ namespace LibARMP.UnitTests
             UInt16 expectedValue = 12345;
             string columnName = "u16";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -58,10 +58,10 @@ namespace LibARMP.UnitTests
             uint expectedValue = 123456789;
             string columnName = "u32";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -71,10 +71,10 @@ namespace LibARMP.UnitTests
             UInt64 expectedValue = 1234567891011121314;
             string columnName = "u64";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -84,10 +84,10 @@ namespace LibARMP.UnitTests
             sbyte expectedValue = -123;
             string columnName = "s8";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -97,10 +97,10 @@ namespace LibARMP.UnitTests
             short expectedValue = -12345;
             string columnName = "s16";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -110,10 +110,10 @@ namespace LibARMP.UnitTests
             int expectedValue = -123456789;
             string columnName = "s32";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -123,10 +123,10 @@ namespace LibARMP.UnitTests
             Int64 expectedValue = -1234567891011121314;
             string columnName = "s64";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -136,10 +136,10 @@ namespace LibARMP.UnitTests
             float expectedValue = 1.2345f;
             string columnName = "f32";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -149,10 +149,10 @@ namespace LibARMP.UnitTests
             bool expectedValue = false;
             string columnName = "bool";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -162,10 +162,10 @@ namespace LibARMP.UnitTests
             string expectedValue = "this is a test string";
             string columnName = "string";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -175,13 +175,13 @@ namespace LibARMP.UnitTests
             UInt64 expectedValue = 999999999;
             string columnName = "table";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
-            ArmpTable table = (ArmpTable)armp.GetMainTable().GetEntry("value").GetValueFromColumn(columnName);
+            ArmpTable table = (ArmpTable)armp.GetMainTable().GetEntry("value").GetValue(columnName);
             table.GetEntry(1).Name = "new_name";
-            table.GetEntry(1).SetValueFromColumn("u64", expectedValue);
+            table.GetEntry(1).SetValue("u64", expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            ArmpTable table_new = (ArmpTable)armp_new.GetMainTable().GetEntry("value").GetValueFromColumn(columnName);
-            Assert.AreEqual(expectedValue, table_new.GetEntry(1).GetValueFromColumn("u64"));
+            ArmpTable table_new = (ArmpTable)armp_new.GetMainTable().GetEntry("value").GetValue(columnName);
+            Assert.AreEqual(expectedValue, table_new.GetEntry(1).GetValue("u64"));
             Assert.AreEqual("new_name", table_new.GetEntry(1).Name);
         }
 
@@ -263,7 +263,7 @@ namespace LibARMP.UnitTests
             Assert.AreEqual(armp.GetMainTable().TableInfo.StorageMode, armp_new.GetMainTable().TableInfo.StorageMode);
             CollectionAssert.AreEqual(armp.GetMainTable().GetEntryNames(), armp_new.GetMainTable().GetEntryNames());
             CollectionAssert.AreEqual(armp.GetMainTable().GetColumnNames(), armp_new.GetMainTable().GetColumnNames());
-            Assert.AreEqual(armp.GetMainTable().GetEntry(1).GetValueFromColumn("string"), armp_new.GetMainTable().GetEntry(1).GetValueFromColumn("string"));
+            Assert.AreEqual(armp.GetMainTable().GetEntry(1).GetValue("string"), armp_new.GetMainTable().GetEntry(1).GetValue("string"));
         }
 
 
@@ -273,10 +273,10 @@ namespace LibARMP.UnitTests
             byte expectedValue = 123;
             string columnName = "u8_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -286,10 +286,10 @@ namespace LibARMP.UnitTests
             UInt16 expectedValue = 12345;
             string columnName = "u16_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -299,10 +299,10 @@ namespace LibARMP.UnitTests
             uint expectedValue = 123456789;
             string columnName = "u32_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -312,10 +312,10 @@ namespace LibARMP.UnitTests
             UInt64 expectedValue = 1234567891011121314;
             string columnName = "u64_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -325,10 +325,10 @@ namespace LibARMP.UnitTests
             sbyte expectedValue = -123;
             string columnName = "s8_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -338,10 +338,10 @@ namespace LibARMP.UnitTests
             short expectedValue = -12345;
             string columnName = "s16_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -351,10 +351,10 @@ namespace LibARMP.UnitTests
             int expectedValue = -123456789;
             string columnName = "s32_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -364,10 +364,10 @@ namespace LibARMP.UnitTests
             Int64 expectedValue = -1234567891011121314;
             string columnName = "s64_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -377,10 +377,10 @@ namespace LibARMP.UnitTests
             float expectedValue = 1.2345f;
             string columnName = "f32_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -390,10 +390,10 @@ namespace LibARMP.UnitTests
             double expectedValue = 1.23456789;
             string columnName = "f64_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -403,10 +403,10 @@ namespace LibARMP.UnitTests
             bool expectedValue = false;
             string columnName = "bool_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -416,10 +416,10 @@ namespace LibARMP.UnitTests
             string expectedValue = "this is a test string";
             string columnName = "string";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -429,13 +429,13 @@ namespace LibARMP.UnitTests
             byte expectedValue = 123;
             string columnName = "table";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            ArmpTable table = (ArmpTable)armp.GetMainTable().GetEntry("value").GetValueFromColumn(columnName);
+            ArmpTable table = (ArmpTable)armp.GetMainTable().GetEntry("value").GetValue(columnName);
             table.GetEntry(1).Name = "new_name";
-            table.GetEntry(1).SetValueFromColumn("u8", expectedValue);
+            table.GetEntry(1).SetValue("u8", expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            ArmpTable table_new = (ArmpTable)armp_new.GetMainTable().GetEntry("value").GetValueFromColumn(columnName);
-            Assert.AreEqual(expectedValue, table_new.GetEntry(1).GetValueFromColumn("u8"));
+            ArmpTable table_new = (ArmpTable)armp_new.GetMainTable().GetEntry("value").GetValue(columnName);
+            Assert.AreEqual(expectedValue, table_new.GetEntry(1).GetValue("u8"));
             Assert.AreEqual("new_name", table_new.GetEntry(1).Name);
         }
 
@@ -492,7 +492,7 @@ namespace LibARMP.UnitTests
             Assert.AreEqual(armp.GetMainTable().TableInfo.StorageMode, armp_new.GetMainTable().TableInfo.StorageMode);
             CollectionAssert.AreEqual(armp.GetMainTable().GetEntryNames(), armp_new.GetMainTable().GetEntryNames());
             CollectionAssert.AreEqual(armp.GetMainTable().GetColumnNames(), armp_new.GetMainTable().GetColumnNames());
-            Assert.AreEqual(armp.GetMainTable().GetEntry(1).GetValueFromColumn("string"), armp_new.GetMainTable().GetEntry(1).GetValueFromColumn("string"));
+            Assert.AreEqual(armp.GetMainTable().GetEntry(1).GetValue("string"), armp_new.GetMainTable().GetEntry(1).GetValue("string"));
         }
 
 
@@ -502,10 +502,10 @@ namespace LibARMP.UnitTests
             byte expectedValue = 123;
             string columnName = "u8_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -515,10 +515,10 @@ namespace LibARMP.UnitTests
             UInt16 expectedValue = 12345;
             string columnName = "u16_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -528,10 +528,10 @@ namespace LibARMP.UnitTests
             uint expectedValue = 123456789;
             string columnName = "u32_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -541,10 +541,10 @@ namespace LibARMP.UnitTests
             UInt64 expectedValue = 1234567891011121314;
             string columnName = "u64_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -554,10 +554,10 @@ namespace LibARMP.UnitTests
             sbyte expectedValue = -123;
             string columnName = "s8_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -567,10 +567,10 @@ namespace LibARMP.UnitTests
             short expectedValue = -12345;
             string columnName = "s16_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -580,10 +580,10 @@ namespace LibARMP.UnitTests
             int expectedValue = -123456789;
             string columnName = "s32_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -593,10 +593,10 @@ namespace LibARMP.UnitTests
             Int64 expectedValue = -1234567891011121314;
             string columnName = "s64_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -606,10 +606,10 @@ namespace LibARMP.UnitTests
             float expectedValue = 1.2345f;
             string columnName = "f32_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -619,10 +619,10 @@ namespace LibARMP.UnitTests
             double expectedValue = 1.23456789;
             string columnName = "f64_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -632,10 +632,10 @@ namespace LibARMP.UnitTests
             bool expectedValue = false;
             string columnName = "bool_";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -645,10 +645,10 @@ namespace LibARMP.UnitTests
             string expectedValue = "this is a test string";
             string columnName = "string";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            armp.GetMainTable().GetEntry("value").SetValueFromColumn(columnName, expectedValue);
+            armp.GetMainTable().GetEntry("value").SetValue(columnName, expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValueFromColumn(columnName));
+            Assert.AreEqual(expectedValue, armp_new.GetMainTable().GetEntry(1).GetValue(columnName));
         }
 
 
@@ -658,13 +658,13 @@ namespace LibARMP.UnitTests
             byte expectedValue = 123;
             string columnName = "table";
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
-            ArmpTable table = (ArmpTable)armp.GetMainTable().GetEntry("value").GetValueFromColumn(columnName);
+            ArmpTable table = (ArmpTable)armp.GetMainTable().GetEntry("value").GetValue(columnName);
             table.GetEntry(1).Name = "new_name";
-            table.GetEntry(1).SetValueFromColumn("u8", expectedValue);
+            table.GetEntry(1).SetValue("u8", expectedValue);
             Stream stream = ArmpFileWriter.WriteARMPToStream(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
-            ArmpTable table_new = (ArmpTable)armp_new.GetMainTable().GetEntry("value").GetValueFromColumn(columnName);
-            Assert.AreEqual(expectedValue, table_new.GetEntry(1).GetValueFromColumn("u8"));
+            ArmpTable table_new = (ArmpTable)armp_new.GetMainTable().GetEntry("value").GetValue(columnName);
+            Assert.AreEqual(expectedValue, table_new.GetEntry(1).GetValue("u8"));
             Assert.AreEqual("new_name", table_new.GetEntry(1).Name);
         }
 

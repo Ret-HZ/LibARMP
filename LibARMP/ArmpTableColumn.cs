@@ -139,7 +139,7 @@ namespace LibARMP
             foreach (ArmpEntry entry in ParentTable.Entries)
             {
                 object value;
-                if (entry.TryGetValueFromColumn(this, out value))
+                if (entry.TryGetValue(this, out value))
                 {
                     try
                     {

@@ -109,30 +109,30 @@ namespace LibARMP.UnitTests
 
 
         [TestMethod]
-        public void ArmpEntry_GetValueFromColumn()
+        public void ArmpEntry_GetValue()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
             ArmpEntry entry = armp.GetMainTable().GetEntry("value");
             ArmpTableColumn column = armp.GetMainTable().GetColumn("u16_");
-            Assert.AreEqual((UInt16)800, entry.GetValueFromColumn<UInt16>("u16_"));
-            Assert.AreEqual((UInt16)800, entry.GetValueFromColumn<UInt16>(2));
-            Assert.AreEqual((UInt16)800, entry.GetValueFromColumn<UInt16>(column));
-            Assert.AreEqual((UInt16)800, entry.GetValueFromColumn("u16_"));
-            Assert.AreEqual((UInt16)800, entry.GetValueFromColumn(2));
-            Assert.AreEqual((UInt16)800, entry.GetValueFromColumn(column));
+            Assert.AreEqual((UInt16)800, entry.GetValue<UInt16>("u16_"));
+            Assert.AreEqual((UInt16)800, entry.GetValue<UInt16>(2));
+            Assert.AreEqual((UInt16)800, entry.GetValue<UInt16>(column));
+            Assert.AreEqual((UInt16)800, entry.GetValue("u16_"));
+            Assert.AreEqual((UInt16)800, entry.GetValue(2));
+            Assert.AreEqual((UInt16)800, entry.GetValue(column));
         }
 
 
         [TestMethod]
-        public void ArmpEntry_TryGetValueFromColumn()
+        public void ArmpEntry_TryGetValue()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
             ArmpEntry entry = armp.GetMainTable().GetEntry("value");
             ArmpTableColumn column = armp.GetMainTable().GetColumn("u16_");
             ushort value1, value2, value3;
-            entry.TryGetValueFromColumn("u16_", out value1);
-            entry.TryGetValueFromColumn(2, out value2);
-            entry.TryGetValueFromColumn(column, out value3);
+            entry.TryGetValue("u16_", out value1);
+            entry.TryGetValue(2, out value2);
+            entry.TryGetValue(column, out value3);
 
             Assert.AreEqual((UInt16)800, value1);
             Assert.AreEqual((UInt16)800, value2);
@@ -140,37 +140,37 @@ namespace LibARMP.UnitTests
 
             ArmpTable table;
             byte value_u8;
-            entry.TryGetValueFromColumn("table", out table);
+            entry.TryGetValue("table", out table);
             Assert.AreEqual("value", table.GetEntry(2).Name);
-            table.GetEntry(2).TryGetValueFromColumn("u8", out value_u8);
+            table.GetEntry(2).TryGetValue("u8", out value_u8);
             Assert.AreEqual((byte)64, value_u8);
 
             int value_s32;
-            bool result_nonexistentColumn = entry.TryGetValueFromColumn("does_not_exist", out value_s32);
+            bool result_nonexistentColumn = entry.TryGetValue("does_not_exist", out value_s32);
             Assert.IsFalse(result_nonexistentColumn);
             Assert.AreEqual((int)0, value_s32);
 
             long value_s64;
-            bool result_invalidValueType = entry.TryGetValueFromColumn("string", out value_s64);
+            bool result_invalidValueType = entry.TryGetValue("string", out value_s64);
             Assert.IsFalse(result_invalidValueType);
             Assert.AreEqual((long)0, value_s64);
         }
 
 
         [TestMethod]
-        public void ArmpEntry_SetValueFromColumn()
+        public void ArmpEntry_SetValue()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
             ArmpEntry entry = armp.GetMainTable().GetEntry("value");
             UInt64 expected1 = (UInt64)77777777777;
             UInt32 expected2 = (UInt32)666666666;
             UInt16 expected3 = (UInt16)55555;
-            entry.SetValueFromColumn("u64_", expected1);
-            entry.SetValueFromColumn(3, expected2); // u32_
-            entry.SetValueFromColumn(armp.GetMainTable().GetColumn("u16_"), (Int64)expected3);
-            var result1 = entry.GetValueFromColumn("u64_");
-            var result2 = entry.GetValueFromColumn("u32_");
-            var result3 = entry.GetValueFromColumn("u16_");
+            entry.SetValue("u64_", expected1);
+            entry.SetValue(3, expected2); // u32_
+            entry.SetValue(armp.GetMainTable().GetColumn("u16_"), (Int64)expected3);
+            var result1 = entry.GetValue("u64_");
+            var result2 = entry.GetValue("u32_");
+            var result3 = entry.GetValue("u16_");
             Assert.AreEqual(expected1, result1);
             Assert.AreEqual(expected2, result2);
             Assert.AreEqual(expected3, result3);
@@ -245,9 +245,9 @@ namespace LibARMP.UnitTests
             armp_v2Column.GetMainTable().GetColumn("bool_").SetDataType(typeof(long));
             armp_v2Structured.GetMainTable().GetColumn("u32_").SetDataType(typeof(bool));
 
-            armp_v1.GetMainTable().GetEntry(1).SetValueFromColumn("u8", "test");
-            armp_v2Column.GetMainTable().GetEntry(1).SetValueFromColumn("bool_", 123456789101112);
-            armp_v2Structured.GetMainTable().GetEntry(1).SetValueFromColumn("u32_", true);
+            armp_v1.GetMainTable().GetEntry(1).SetValue("u8", "test");
+            armp_v2Column.GetMainTable().GetEntry(1).SetValue("bool_", 123456789101112);
+            armp_v2Structured.GetMainTable().GetEntry(1).SetValue("u32_", true);
 
             armp_v1 = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp_v1));
             armp_v2Column = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp_v2Column));
@@ -257,9 +257,9 @@ namespace LibARMP.UnitTests
             Assert.AreEqual(typeof(long), armp_v2Column.GetMainTable().GetColumn("bool_").GetDataType());
             Assert.AreEqual(typeof(bool), armp_v2Structured.GetMainTable().GetColumn("u32_").GetDataType());
 
-            Assert.AreEqual("test", armp_v1.GetMainTable().GetEntry(1).GetValueFromColumn("u8"));
-            Assert.AreEqual(123456789101112, armp_v2Column.GetMainTable().GetEntry(1).GetValueFromColumn("bool_"));
-            Assert.AreEqual(true, armp_v2Structured.GetMainTable().GetEntry(1).GetValueFromColumn("u32_"));
+            Assert.AreEqual("test", armp_v1.GetMainTable().GetEntry(1).GetValue("u8"));
+            Assert.AreEqual(123456789101112, armp_v2Column.GetMainTable().GetEntry(1).GetValue("bool_"));
+            Assert.AreEqual(true, armp_v2Structured.GetMainTable().GetEntry(1).GetValue("u32_"));
         }
 
 
@@ -329,25 +329,25 @@ namespace LibARMP.UnitTests
         public void ArmpTable_Copy()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
-            ArmpTable table = armp.GetMainTable().GetEntry("value").GetValueFromColumn<ArmpTable>("table");
+            ArmpTable table = armp.GetMainTable().GetEntry("value").GetValue<ArmpTable>("table");
             ArmpTable copy = table.Copy(true);
             armp.GetMainTable().AddEntry("new");
-            armp.GetMainTable().GetEntry("new").SetValueFromColumn("table", copy);
+            armp.GetMainTable().GetEntry("new").SetValue("table", copy);
 
             Assert.AreEqual(table.GetEntry(1).Name, copy.GetEntry(1).Name);
             Assert.AreEqual(table.GetEntry(2).Name, copy.GetEntry(2).Name);
-            Assert.AreEqual(table.GetEntry(1).GetValueFromColumn<byte>("u8"), copy.GetEntry(1).GetValueFromColumn<byte>("u8"));
-            Assert.AreEqual(table.GetEntry(2).GetValueFromColumn<byte>("u8"), copy.GetEntry(2).GetValueFromColumn<byte>("u8"));
+            Assert.AreEqual(table.GetEntry(1).GetValue<byte>("u8"), copy.GetEntry(1).GetValue<byte>("u8"));
+            Assert.AreEqual(table.GetEntry(2).GetValue<byte>("u8"), copy.GetEntry(2).GetValue<byte>("u8"));
             Assert.AreEqual(table.GetEntry(1).IsValid, copy.GetEntry(1).IsValid);
             Assert.AreEqual(table.GetEntry(2).IsValid, copy.GetEntry(2).IsValid);
 
             ARMP armp_saved = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp));
-            table = armp_saved.GetMainTable().GetEntry("value").GetValueFromColumn<ArmpTable>("table");
-            copy = armp_saved.GetMainTable().GetEntry("new").GetValueFromColumn<ArmpTable>("table");
+            table = armp_saved.GetMainTable().GetEntry("value").GetValue<ArmpTable>("table");
+            copy = armp_saved.GetMainTable().GetEntry("new").GetValue<ArmpTable>("table");
             Assert.AreEqual(table.GetEntry(1).Name, copy.GetEntry(1).Name);
             Assert.AreEqual(table.GetEntry(2).Name, copy.GetEntry(2).Name);
-            Assert.AreEqual(table.GetEntry(1).GetValueFromColumn<byte>("u8"), copy.GetEntry(1).GetValueFromColumn<byte>("u8"));
-            Assert.AreEqual(table.GetEntry(2).GetValueFromColumn<byte>("u8"), copy.GetEntry(2).GetValueFromColumn<byte>("u8"));
+            Assert.AreEqual(table.GetEntry(1).GetValue<byte>("u8"), copy.GetEntry(1).GetValue<byte>("u8"));
+            Assert.AreEqual(table.GetEntry(2).GetValue<byte>("u8"), copy.GetEntry(2).GetValue<byte>("u8"));
             Assert.AreEqual(table.GetEntry(1).IsValid, copy.GetEntry(1).IsValid);
             Assert.AreEqual(table.GetEntry(2).IsValid, copy.GetEntry(2).IsValid);
         }
@@ -599,12 +599,12 @@ namespace LibARMP.UnitTests
             ArmpTableColumn column = armp.GetMainTable().GetColumn("string");
             armp.GetMainTable().SetColumnValidity(column, false);
             armp.GetMainTable().SetColumnValidity(column, true);
-            armp.GetMainTable().GetEntry(2).SetValueFromColumn("string", "test_string");
+            armp.GetMainTable().GetEntry(2).SetValue("string", "test_string");
             byte[] buffer = ArmpFileWriter.WriteARMPToArray(armp);
             ARMP armp_new = ArmpFileReader.ReadARMP(buffer);
             Assert.IsFalse((bool)armp_new.GetMainTable().GetColumn("s32_").IsValid);
-            string result = armp.GetMainTable().GetEntry(2).GetValueFromColumn<string>("string");
-            string result2 = armp.GetMainTable().GetEntry(1).GetValueFromColumn<string>("string");
+            string result = armp.GetMainTable().GetEntry(2).GetValue<string>("string");
+            string result2 = armp.GetMainTable().GetEntry(1).GetValue<string>("string");
             Assert.IsTrue((bool)armp_new.GetMainTable().GetColumn("string").IsValid);
             Assert.AreEqual("test_string", result);
             Assert.AreEqual("", result2);
@@ -687,11 +687,11 @@ namespace LibARMP.UnitTests
             ARMP armp_new = ArmpFileReader.ReadARMP(stream);
             ArmpEntry entry = armp_new.GetMainTable().GetEntry("test_entry");
             Assert.AreEqual((uint)4, entry.ID);
-            Assert.AreEqual((byte)0, entry.GetValueFromColumn<byte>("u8_"));
-            Assert.AreEqual((UInt16)0, entry.GetValueFromColumn<UInt16>("u16_"));
-            Assert.AreEqual((UInt32)0, entry.GetValueFromColumn<UInt32>("u32_"));
-            Assert.AreEqual((UInt64)0, entry.GetValueFromColumn<UInt64>("u64_"));
-            Assert.AreEqual((float)0, entry.GetValueFromColumn<float>("f32_"));
+            Assert.AreEqual((byte)0, entry.GetValue<byte>("u8_"));
+            Assert.AreEqual((UInt16)0, entry.GetValue<UInt16>("u16_"));
+            Assert.AreEqual((UInt32)0, entry.GetValue<UInt32>("u32_"));
+            Assert.AreEqual((UInt64)0, entry.GetValue<UInt64>("u64_"));
+            Assert.AreEqual((float)0, entry.GetValue<float>("f32_"));
         }
 
 
@@ -742,9 +742,9 @@ namespace LibARMP.UnitTests
             armp_v2Column = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp_v2Column));
             armp_v2Structured = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp_v2Structured));
 
-            Assert.AreEqual((short)1234, armp_v1.GetMainTable().GetEntry(1).GetValueFromColumn("s16"));
-            Assert.AreEqual((short)4321, armp_v2Column.GetMainTable().GetEntry(1).GetValueFromColumn("s16_"));
-            Assert.AreEqual((short)2143, armp_v2Structured.GetMainTable().GetEntry(1).GetValueFromColumn("s16_"));
+            Assert.AreEqual((short)1234, armp_v1.GetMainTable().GetEntry(1).GetValue("s16"));
+            Assert.AreEqual((short)4321, armp_v2Column.GetMainTable().GetEntry(1).GetValue("s16_"));
+            Assert.AreEqual((short)2143, armp_v2Structured.GetMainTable().GetEntry(1).GetValue("s16_"));
         }
 
 

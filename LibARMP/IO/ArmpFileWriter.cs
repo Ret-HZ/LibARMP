@@ -255,7 +255,7 @@ namespace LibARMP.IO
                     {
                         foreach (ArmpEntry entry in table.Entries)
                         {
-                            string value = entry.GetValueFromColumn<string>(column.Name);
+                            string value = entry.GetValue<string>(column);
                             if (value != null)
                             {
                                 int index = table.Text.IndexOf(value);
@@ -273,7 +273,7 @@ namespace LibARMP.IO
                         List<bool> boolList = new List<bool>();
                         foreach (ArmpEntry entry in table.Entries)
                         {
-                            boolList.Add(entry.GetValueFromColumn<bool>(column.Name));
+                            boolList.Add(entry.GetValue<bool>(column));
                         }
 
                         if (boolList.Count > 0)
@@ -285,37 +285,37 @@ namespace LibARMP.IO
                     else if (column.Type.CSType == typeof(byte))
                     {
                         foreach (ArmpEntry entry in table.Entries)
-                            writer.Write(entry.GetValueFromColumn<byte>(column.Name));
+                            writer.Write(entry.GetValue<byte>(column));
                     }
 
                     else if (column.Type.CSType == typeof(sbyte))
                     {
                         foreach (ArmpEntry entry in table.Entries)
-                            writer.Write(entry.GetValueFromColumn<sbyte>(column.Name));
+                            writer.Write(entry.GetValue<sbyte>(column));
                     }
 
                     else if (column.Type.CSType == typeof(UInt16))
                     {
                         foreach (ArmpEntry entry in table.Entries)
-                            writer.Write(entry.GetValueFromColumn<UInt16>(column.Name), true);
+                            writer.Write(entry.GetValue<UInt16>(column), true);
                     }
 
                     else if (column.Type.CSType == typeof(Int16))
                     {
                         foreach (ArmpEntry entry in table.Entries)
-                            writer.Write(entry.GetValueFromColumn<Int16>(column.Name), true);
+                            writer.Write(entry.GetValue<Int16>(column), true);
                     }
 
                     else if (column.Type.CSType == typeof(UInt32))
                     {
                         foreach (ArmpEntry entry in table.Entries)
-                            writer.Write(entry.GetValueFromColumn<UInt32>(column.Name), true);
+                            writer.Write(entry.GetValue<UInt32>(column), true);
                     }
 
                     else if (column.Type.CSType == typeof(Int32))
                     {
                         foreach (ArmpEntry entry in table.Entries)
-                            writer.Write(entry.GetValueFromColumn<Int32>(column.Name), true);
+                            writer.Write(entry.GetValue<Int32>(column), true);
                     }
                 }
             }
@@ -367,7 +367,7 @@ namespace LibARMP.IO
                     foreach (ArmpTableColumn column in tableColumns)
                     {
                         ArmpTableBase tableValue;
-                        if (entry.TryGetValueFromColumn(column, out tableValue) && tableValue != null)
+                        if (entry.TryGetValue(column, out tableValue) && tableValue != null)
                         {
                             uint tableValuePtr = WriteTableRecursive(writer, tableValue);
                             tablePointers.Add(tableValue, tableValuePtr);
@@ -649,7 +649,7 @@ namespace LibARMP.IO
                             bool temp;
                             foreach (ArmpEntry entry in table.Entries)
                             {
-                                temp = (bool)entry.GetValueFromColumn(column.Name);
+                                temp = (bool)entry.GetValue(column);
                                 boolList.Add(temp);
                                 allTrue &= temp;
                                 allFalse &= !temp;
@@ -672,7 +672,7 @@ namespace LibARMP.IO
                             {
                                 foreach (ArmpEntry entry in table.Entries)
                                 {
-                                    string value = (string)entry.GetValueFromColumn(column.Name);
+                                    string value = (string)entry.GetValue(column);
                                     if (value != null)
                                     {
                                         int index = table.Text.IndexOf(value);
@@ -697,7 +697,7 @@ namespace LibARMP.IO
                                     {
                                         if (entry.Data.ContainsKey(column.Name))
                                         {
-                                            ArmpTable tableValue = (ArmpTable)entry.GetValueFromColumn(column.Name);
+                                            ArmpTable tableValue = (ArmpTable)entry.GetValue(column);
                                             if (tableValue != null)
                                             {
                                                 uint tablePtr;
@@ -720,61 +720,61 @@ namespace LibARMP.IO
                             else if (column.Type.CSType == typeof(float))
                             {
                                 foreach (ArmpEntry entry in table.Entries)
-                                    writer.Write(entry.GetValueFromColumn<float>(column.Name));
+                                    writer.Write(entry.GetValue<float>(column));
                             }
 
                             else if (column.Type.CSType == typeof(double))
                             {
                                 foreach (ArmpEntry entry in table.Entries)
-                                    writer.Write(entry.GetValueFromColumn<double>(column.Name));
+                                    writer.Write(entry.GetValue<double>(column));
                             }
 
                             else if (column.Type.CSType == typeof(byte))
                             {
                                 foreach (ArmpEntry entry in table.Entries)
-                                    writer.Write(entry.GetValueFromColumn<byte>(column.Name));
+                                    writer.Write(entry.GetValue<byte>(column));
                             }
 
                             else if (column.Type.CSType == typeof(sbyte))
                             {
                                 foreach (ArmpEntry entry in table.Entries)
-                                    writer.Write(entry.GetValueFromColumn<sbyte>(column.Name));
+                                    writer.Write(entry.GetValue<sbyte>(column));
                             }
 
                             else if (column.Type.CSType == typeof(UInt16))
                             {
                                 foreach (ArmpEntry entry in table.Entries)
-                                    writer.Write(entry.GetValueFromColumn<UInt16>(column.Name));
+                                    writer.Write(entry.GetValue<UInt16>(column));
                             }
 
                             else if (column.Type.CSType == typeof(Int16))
                             {
                                 foreach (ArmpEntry entry in table.Entries)
-                                    writer.Write(entry.GetValueFromColumn<Int16>(column.Name));
+                                    writer.Write(entry.GetValue<Int16>(column));
                             }
 
                             else if (column.Type.CSType == typeof(UInt32))
                             {
                                 foreach (ArmpEntry entry in table.Entries)
-                                    writer.Write(entry.GetValueFromColumn<UInt32>(column.Name));
+                                    writer.Write(entry.GetValue<UInt32>(column));
                             }
 
                             else if (column.Type.CSType == typeof(Int32))
                             {
                                 foreach (ArmpEntry entry in table.Entries)
-                                    writer.Write(entry.GetValueFromColumn<Int32>(column.Name));
+                                    writer.Write(entry.GetValue<Int32>(column));
                             }
 
                             else if (column.Type.CSType == typeof(UInt64))
                             {
                                 foreach (ArmpEntry entry in table.Entries)
-                                    writer.Write(entry.GetValueFromColumn<UInt64>(column.Name));
+                                    writer.Write(entry.GetValue<UInt64>(column));
                             }
 
                             else if (column.Type.CSType == typeof(Int64))
                             {
                                 foreach (ArmpEntry entry in table.Entries)
-                                    writer.Write(entry.GetValueFromColumn<Int64>(column.Name));
+                                    writer.Write(entry.GetValue<Int64>(column));
                             }
 
                             writer.WritePadding(0, paddingWidth);
@@ -822,7 +822,7 @@ namespace LibARMP.IO
                         // Write operations based on column type
                         if (memberInfo.Type.CSType == typeof(string))
                         {
-                            string value = (string)entry.GetValueFromColumn(column.Name);
+                            string value = (string)entry.GetValue(column);
                             if (value != null)
                             {
                                 long index = table.Text.IndexOf(value);
@@ -840,7 +840,7 @@ namespace LibARMP.IO
 
                         else if (memberInfo.Type.CSType == typeof(bool))
                         {
-                            bool val = (bool)entry.GetValueFromColumn(column.Name);
+                            bool val = (bool)entry.GetValue(column);
                             writer.Write(Convert.ToByte(val));
                         }
 
@@ -848,7 +848,7 @@ namespace LibARMP.IO
                         {
                             ArmpTable tableValue;
                             uint tablePtr;
-                            if (entry.TryGetValueFromColumn(column, out tableValue) && (tableValue != null) && tableValuePointers.TryGetValue(tableValue, out tablePtr))
+                            if (entry.TryGetValue(column, out tableValue) && (tableValue != null) && tableValuePointers.TryGetValue(tableValue, out tablePtr))
                             {
                                 writer.Write((ulong)tablePtr);
                             }
@@ -860,52 +860,52 @@ namespace LibARMP.IO
 
                         else if (memberInfo.Type.CSType == typeof(float))
                         {
-                            writer.Write(entry.GetValueFromColumn<float>(column.Name));
+                            writer.Write(entry.GetValue<float>(column));
                         }
 
                         else if (memberInfo.Type.CSType == typeof(double))
                         {
-                            writer.Write(entry.GetValueFromColumn<double>(column.Name));
+                            writer.Write(entry.GetValue<double>(column));
                         }
 
                         else if (memberInfo.Type.CSType == typeof(byte))
                         {
-                            writer.Write(entry.GetValueFromColumn<byte>(column.Name));
+                            writer.Write(entry.GetValue<byte>(column));
                         }
 
                         else if (memberInfo.Type.CSType == typeof(sbyte))
                         {
-                            writer.Write(entry.GetValueFromColumn<sbyte>(column.Name));
+                            writer.Write(entry.GetValue<sbyte>(column));
                         }
 
                         else if (memberInfo.Type.CSType == typeof(UInt16))
                         {
-                            writer.Write(entry.GetValueFromColumn<UInt16>(column.Name));
+                            writer.Write(entry.GetValue<UInt16>(column));
                         }
 
                         else if (memberInfo.Type.CSType == typeof(Int16))
                         {
-                            writer.Write(entry.GetValueFromColumn<Int16>(column.Name));
+                            writer.Write(entry.GetValue<Int16>(column));
                         }
 
                         else if (memberInfo.Type.CSType == typeof(UInt32))
                         {
-                            writer.Write(entry.GetValueFromColumn<UInt32>(column.Name));
+                            writer.Write(entry.GetValue<UInt32>(column));
                         }
 
                         else if (memberInfo.Type.CSType == typeof(Int32))
                         {
-                            writer.Write(entry.GetValueFromColumn<Int32>(column.Name));
+                            writer.Write(entry.GetValue<Int32>(column));
                         }
 
                         else if (memberInfo.Type.CSType == typeof(UInt64))
                         {
-                            writer.Write(entry.GetValueFromColumn<UInt64>(column.Name));
+                            writer.Write(entry.GetValue<UInt64>(column));
                         }
 
                         else if (memberInfo.Type.CSType == typeof(Int64))
                         {
-                            writer.Write(entry.GetValueFromColumn<Int64>(column.Name));
+                            writer.Write(entry.GetValue<Int64>(column));
                         }
                     }
                     writer.BaseStream.Position = startOffset + table.StructureWidth;
