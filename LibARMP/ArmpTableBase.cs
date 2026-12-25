@@ -1217,27 +1217,99 @@ namespace LibARMP
         /// Sets the <see cref="StorageMode"/> for this table and any tables contained within.
         /// </summary>
         /// <param name="storageMode">The <see cref="StorageMode"/> to set the table to.</param>
-        /// <remarks><b>Only perform this operation on the armp's main table.</b></remarks>
+        /// <remarks><para><b>Only perform this operation on the armp's main table.</b></para>
+        /// <para><b>DRAGON ENGINE V2 ONLY</b></para></remarks>
+        /// <exception cref="NotSupportedException">The armp is not version 2.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">The value for <see cref="StorageMode"/> is invalid.</exception>
         public void SetStorageMode (StorageMode storageMode)
         {
-            TableInfo.StorageMode = storageMode;
+            if (TableInfo.FormatVersion != Version.DragonEngineV2)
+                throw new NotSupportedException("This operation is only supported on armp version 2.");
 
-            //Storage mode needs to be the same for all tables inside
-            foreach (ArmpTableColumn column in GetColumnsByType<ArmpTable>())
+            if (storageMode != StorageMode.Column && storageMode != StorageMode.Structured)
+                throw new ArgumentOutOfRangeException(nameof(storageMode));
+
+            if (storageMode == TableInfo.StorageMode) return;
+
+
+            if (storageMode == StorageMode.Structured)
             {
-                if (column.IsValid)
+                // Create the structure specification
+                StructureSpec = new List<ArmpMemberInfo>(Columns.Count);
+                ArmpType byteType = DataTypes.GetArmpTypeByCSType(typeof(byte));
+
+                foreach (ArmpTableColumn column in Columns)
                 {
-                    foreach (ArmpEntry e in Entries)
+                    ArmpMemberInfo info = new ArmpMemberInfo()
                     {
-                        try
+                        Column = column,
+                        Type = column.Type.CSType == typeof(bool) ? byteType : column.Type,
+                        Position = column.IsValid ? 0 : -1,
+                        ArraySize = (uint)(column.Children?.Count ?? 0)
+                    };
+
+                    column.MemberInfo = info;
+                    StructureSpec.Add(info);
+
+                    // Booleans in StorageMode.Structured are stored as uint8
+                    if (column.IsValid && column.Type.CSType == typeof(bool))
+                    {
+                        foreach (ArmpEntry entry in Entries)
                         {
-                            e.GetValue<ArmpTable>(column);
+                            entry.Data[column.Name] = Convert.ToByte(entry.GetValue(column));
                         }
-                        catch { continue; }
-                        if (e.GetValue<ArmpTable>(column) != null)
-                            e.GetValue<ArmpTable>(column).TableInfo.StorageMode = storageMode;
                     }
                 }
+
+                TableInfo.HasMemberInfo = true;
+                StructurePacked = false;
+            }
+
+            else if (storageMode == StorageMode.Column)
+            {
+                // Convert values back to their column types and remove the structure specification
+                foreach (ArmpTableColumn column in Columns)
+                {
+                    ArmpMemberInfo info = column.MemberInfo;
+
+                    if (!column.IsValid || column.Type.IsArray || column.Type.CSType == typeof(ArmpTable)) continue;
+                    if (info.Position >= 0 && info.Type == column.Type) continue;
+
+                    foreach (ArmpEntry entry in Entries)
+                    {
+                        entry.Data[column.Name] = entry.Data.ContainsKey(column.Name) ? entry.GetValue(column) : column.Type.DefaultValue;
+                    }
+                }
+
+                foreach (ArmpTableColumn column in Columns)
+                {
+                    column.MemberInfo = null;
+                }
+
+                TableInfo.HasMemberInfo = false;
+                StructureSpec = null;
+                StructureWidth = 0;
+                StructurePacked = false;
+            }
+
+            TableInfo.StorageMode = storageMode;
+
+            // Storage mode needs to be the same for all tables inside
+            foreach (ArmpTableColumn column in GetColumnsByType<ArmpTable>())
+            {
+                if (!column.IsValid) continue;
+
+                foreach (ArmpEntry entry in Entries)
+                {
+                    if (entry.TryGetValue(column, out ArmpTable table) && table != null)
+                        table.SetStorageMode(storageMode);
+                }
+            }
+
+            if (this.GetType() == typeof(ArmpTable))
+            {
+                ArmpTable mainTable = (ArmpTable)this;
+                mainTable.Indexer?.SetStorageMode(storageMode);
             }
         }
     }

@@ -757,11 +757,25 @@ namespace LibARMP.UnitTests
             armp_v2Column.GetMainTable().SetStorageMode(StorageMode.Structured);
             armp_v2Structured.GetMainTable().SetStorageMode(StorageMode.Column);
 
-            armp_v2Column = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp_v2Structured));
-            armp_v2Structured = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp_v2Column));
+            armp_v2Column = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp_v2Column));
+            armp_v2Structured = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp_v2Structured));
 
-            Assert.AreEqual(StorageMode.Column, armp_v2Column.GetMainTable().TableInfo.StorageMode);
-            Assert.AreEqual(StorageMode.Structured, armp_v2Structured.GetMainTable().TableInfo.StorageMode);
+            Assert.AreEqual(StorageMode.Structured, armp_v2Column.GetMainTable().TableInfo.StorageMode);
+            Assert.AreEqual(StorageMode.Column, armp_v2Structured.GetMainTable().TableInfo.StorageMode);
+
+            Assert.AreEqual((byte)32, armp_v2Column.GetMainTable().GetEntry(1).GetValue("u8_"));
+            Assert.AreEqual((byte)32, armp_v2Structured.GetMainTable().GetEntry(1).GetValue("u8_"));
+
+            Assert.AreEqual((short)-800, armp_v2Column.GetMainTable().GetEntry(1).GetValue("s16_"));
+            Assert.AreEqual((short)-800, armp_v2Structured.GetMainTable().GetEntry(1).GetValue("s16_"));
+
+            Assert.IsFalse(armp_v2Column.GetMainTable().GetEntry(1).GetValue<bool>("bool_"));
+            Assert.IsTrue(armp_v2Column.GetMainTable().GetEntry(3).GetValue<bool>("bool_"));
+            Assert.IsFalse(armp_v2Structured.GetMainTable().GetEntry(1).GetValue<bool>("bool_"));
+            Assert.IsTrue(armp_v2Structured.GetMainTable().GetEntry(3).GetValue<bool>("bool_"));
+
+            Assert.AreEqual("a", armp_v2Column.GetMainTable().GetEntry(1).GetValue("string"));
+            Assert.AreEqual("a", armp_v2Structured.GetMainTable().GetEntry(1).GetValue("string"));
         }
         #endregion
     }
