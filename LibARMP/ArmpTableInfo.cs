@@ -90,7 +90,7 @@ namespace LibARMP
         /// Gets the table ID (Int24).
         /// </summary>
         /// <remarks><para><b>DRAGON ENGINE V2 ONLY</b></para></remarks>
-        public Int32 TableID { get; internal set; }
+        public Int32 TableID { get; set; }
 
         /// <summary>
         /// Gets the storage mode.
