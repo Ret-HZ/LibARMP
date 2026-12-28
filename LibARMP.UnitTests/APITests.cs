@@ -9,6 +9,62 @@ namespace LibARMP.UnitTests
     [TestClass]
     public class APITests
     {
+        ///// ARMP /////
+        #region ARMP
+
+        [TestMethod]
+        public void ARMP_Constructor()
+        {
+            ARMP armp_oldEngine = new ARMP(Version.OldEngine);
+            ARMP armp_oldEngineIshin = new ARMP(Version.OldEngineIshin);
+            ARMP armp_v1 = new ARMP(Version.DragonEngineV1);
+            ARMP armp_v2 = new ARMP(Version.DragonEngineV2);
+            ARMP armp_noMainTable = new ARMP(Version.DragonEngineV2, false);
+
+            Assert.AreEqual((short)1, armp_oldEngine.Version);
+            Assert.AreEqual((short)12, armp_oldEngine.Revision);
+            Assert.AreEqual(Version.OldEngine, armp_oldEngine.FormatVersion);
+            Assert.IsTrue(armp_oldEngine.GetMainTable().TableInfo.HasColumnMetadata);
+
+            Assert.AreEqual((short)1, armp_oldEngineIshin.Version);
+            Assert.AreEqual((short)12, armp_oldEngineIshin.Revision);
+            Assert.AreEqual(Version.OldEngineIshin, armp_oldEngineIshin.FormatVersion);
+            Assert.IsTrue(armp_oldEngineIshin.GetMainTable().TableInfo.HasColumnMetadata);
+
+            Assert.AreEqual((short)1, armp_v1.Version);
+            Assert.AreEqual((short)12, armp_v1.Revision);
+            Assert.AreEqual(Version.DragonEngineV1, armp_v1.FormatVersion);
+            Assert.AreEqual(Version.DragonEngineV1, armp_v1.GetMainTable().TableInfo.FormatVersion);
+
+            Assert.AreEqual((short)2, armp_v2.Version);
+            Assert.AreEqual((short)0, armp_v2.Revision);
+            Assert.AreEqual(Version.DragonEngineV2, armp_v2.FormatVersion);
+            Assert.AreEqual(Version.DragonEngineV2, armp_v2.GetMainTable().TableInfo.FormatVersion);
+
+            Assert.IsNull(armp_noMainTable.GetMainTable());
+            Assert.Throws<NotSupportedException>(() => new ARMP(Version.Unknown));
+        }
+
+
+        [TestMethod]
+        public void ARMP_SetMainTable()
+        {
+            ARMP armp_oe = new ARMP(Version.OldEngine);
+            ARMP armp_v2 = new ARMP(Version.DragonEngineV2);
+            ArmpTable table = new ArmpTable(armp_oe, true, true, true);
+            ArmpTable table_v2 = armp_v2.GetMainTable();
+
+            armp_oe.SetMainTable(table);
+
+            Assert.AreSame(table, armp_oe.GetMainTable());
+
+            Assert.Throws<NotSupportedException>(() => armp_oe.SetMainTable(table_v2));
+            Assert.AreSame(table, armp_oe.GetMainTable());
+        }
+        #endregion
+
+
+
         ///// ArmpEntry /////
         #region ArmpEntry
 
@@ -324,6 +380,43 @@ namespace LibARMP.UnitTests
 
         ///// ArmpTable /////
         #region ArmpTable
+
+        [TestMethod]
+        public void ArmpTable_Constructor()
+        {
+            ARMP armp_oe = new ARMP(Version.OldEngine, false);
+            ARMP armp_v1 = new ARMP(Version.DragonEngineV1, false);
+            ARMP armp_v2 = new ARMP(Version.DragonEngineV2, false);
+
+            ArmpTable table_oe = new ArmpTable(armp_oe, true, false, true);
+            ArmpTable table_v1 = new ArmpTable(armp_v1, true, true, true, true, false, false, false);
+            ArmpTable table_v2 = new ArmpTable(armp_v2, false, true, false, true, true, false, true);
+
+            Assert.AreEqual(Version.OldEngine, table_oe.TableInfo.FormatVersion);
+            Assert.AreEqual(StorageMode.Column, table_oe.TableInfo.StorageMode);
+            Assert.IsTrue(table_oe.TableInfo.HasEntryNames);
+            Assert.IsFalse(table_oe.TableInfo.HasColumnNames);
+            Assert.IsTrue(table_oe.TableInfo.HasColumnMetadata);
+            Assert.AreEqual(0, table_oe.GetAllEntries().Count);
+            Assert.AreEqual(0, table_oe.GetAllColumns().Count);
+
+            Assert.AreEqual(Version.DragonEngineV1, table_v1.TableInfo.FormatVersion);
+            Assert.IsTrue(table_v1.TableInfo.HasMemberInfo);
+
+            Assert.AreEqual(Version.DragonEngineV2, table_v2.TableInfo.FormatVersion);
+            Assert.AreEqual(StorageMode.Column, table_v2.TableInfo.StorageMode);
+            Assert.IsFalse(table_v2.TableInfo.HasEntryNames);
+            Assert.IsTrue(table_v2.TableInfo.HasColumnNames);
+            Assert.IsFalse(table_v2.TableInfo.HasOrderedEntries);
+            Assert.IsTrue(table_v2.TableInfo.HasOrderedColumns);
+            Assert.IsTrue(table_v2.TableInfo.HasBlankCellFlags);
+            Assert.IsFalse(table_v2.TableInfo.HasExtraFieldInfo);
+            Assert.IsTrue(table_v2.TableInfo.HasGameVarColumns);
+            Assert.IsFalse(table_v2.TableInfo.HasMemberInfo);
+            Assert.AreEqual(0, table_v2.GetAllEntries().Count);
+            Assert.AreEqual(0, table_v2.GetAllColumns().Count);
+        }
+
 
         [TestMethod]
         public void ArmpTable_Copy()
