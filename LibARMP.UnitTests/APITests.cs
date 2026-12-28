@@ -778,5 +778,71 @@ namespace LibARMP.UnitTests
             Assert.AreEqual("a", armp_v2Structured.GetMainTable().GetEntry(1).GetValue("string"));
         }
         #endregion
+
+
+
+        ///// ArmpTableIndexer /////
+        #region ArmpTableIndexer
+
+        [TestMethod]
+        public void ArmpTableIndexer_Constructor()
+        {
+            ARMP armp_v1 = ArmpFileReader.ReadARMP(TestFiles.v1AllTypes);
+            ARMP armp_v2Column = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
+            ARMP armp_v2Structured = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeStructured);
+
+            ArmpTableIndexer indexer_v1 = new ArmpTableIndexer(armp_v1.GetMainTable());
+            ArmpTableIndexer indexer_v2Column = new ArmpTableIndexer(armp_v2Column.GetMainTable());
+            ArmpTableIndexer indexer_v2Structured = new ArmpTableIndexer(armp_v2Structured.GetMainTable());
+
+            armp_v1.GetMainTable().SetIndexer(indexer_v1);
+            armp_v2Column.GetMainTable().SetIndexer(indexer_v2Column);
+            armp_v2Structured.GetMainTable().SetIndexer(indexer_v2Structured);
+
+            armp_v1 = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp_v1));
+            armp_v2Column = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp_v2Column));
+            armp_v2Structured = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp_v2Structured));
+            indexer_v1 = armp_v1.GetMainTable().Indexer;
+            indexer_v2Column = armp_v2Column.GetMainTable().Indexer;
+            indexer_v2Structured = armp_v2Structured.GetMainTable().Indexer;
+
+            Assert.AreEqual(Version.DragonEngineV1, indexer_v1.TableInfo.FormatVersion);
+            Assert.AreEqual(Version.DragonEngineV2, indexer_v2Column.TableInfo.FormatVersion);
+            Assert.AreEqual(Version.DragonEngineV2, indexer_v2Structured.TableInfo.FormatVersion);
+            Assert.AreEqual(StorageMode.Column, indexer_v1.TableInfo.StorageMode);
+            Assert.AreEqual(StorageMode.Column, indexer_v2Column.TableInfo.StorageMode);
+            Assert.AreEqual(StorageMode.Structured, indexer_v2Structured.TableInfo.StorageMode);
+            Assert.AreEqual(-1, indexer_v1.TableInfo.TableID);
+            Assert.AreEqual(0, indexer_v2Column.TableInfo.TableID);
+            Assert.AreEqual(0, indexer_v2Structured.TableInfo.TableID);
+            Assert.IsTrue(indexer_v1.TableInfo.HasEntryNames);
+            Assert.IsTrue(indexer_v2Column.TableInfo.HasEntryNames);
+            Assert.IsTrue(indexer_v2Structured.TableInfo.HasEntryNames);
+            Assert.IsFalse(indexer_v1.TableInfo.HasColumnNames);
+            Assert.IsFalse(indexer_v2Column.TableInfo.HasColumnNames);
+            Assert.IsFalse(indexer_v2Structured.TableInfo.HasColumnNames);
+            Assert.AreEqual(0, indexer_v1.GetAllEntries().Count);
+            Assert.AreEqual(0, indexer_v2Column.GetAllEntries().Count);
+            Assert.AreEqual(0, indexer_v2Structured.GetAllEntries().Count);
+            Assert.AreEqual(3, indexer_v1.GetAllColumns().Count);
+            Assert.AreEqual(3, indexer_v2Column.GetAllColumns().Count);
+            Assert.AreEqual(3, indexer_v2Structured.GetAllColumns().Count);
+            Assert.AreEqual(typeof(UInt32), indexer_v1.GetColumnDataType("0"));
+            Assert.AreEqual(typeof(UInt32), indexer_v2Column.GetColumnDataType("0"));
+            Assert.AreEqual(typeof(UInt32), indexer_v2Structured.GetColumnDataType("0"));
+            Assert.AreEqual(typeof(ArmpTable), indexer_v1.GetColumnDataType("1"));
+            Assert.AreEqual(typeof(ArmpTable), indexer_v2Column.GetColumnDataType("1"));
+            Assert.AreEqual(typeof(ArmpTable), indexer_v2Structured.GetColumnDataType("1"));
+            Assert.AreEqual(typeof(UInt32), indexer_v1.GetColumnDataType("2"));
+            Assert.AreEqual(typeof(UInt32), indexer_v2Column.GetColumnDataType("2"));
+            Assert.AreEqual(typeof(UInt32), indexer_v2Structured.GetColumnDataType("2"));
+            Assert.AreEqual(StorageMode.Column, indexer_v1.TableInfo.StorageMode);
+            Assert.AreEqual(StorageMode.Column, indexer_v2Column.TableInfo.StorageMode);
+            Assert.AreEqual(StorageMode.Structured, indexer_v2Structured.TableInfo.StorageMode);
+            Assert.IsTrue(indexer_v1.TableInfo.HasMemberInfo);
+            Assert.IsFalse(indexer_v2Column.TableInfo.HasMemberInfo);
+            Assert.IsTrue(indexer_v2Structured.TableInfo.HasMemberInfo);
+        }
+        #endregion
     }
 }
