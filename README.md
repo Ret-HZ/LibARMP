@@ -7,11 +7,15 @@ LibARMP is a library to read and write _Ryu Ga Gotoku Studio_'s proprietary **ar
 
 <br/>
 
-## Project Status
+## What is an `armp`?
 
-LibARMP is currently **not ready** for general use. As such, features may be missing or broken, the API may receive breaking changes and documentation will be unavailable until the project reaches a state where it is considered 'complete' (version 1.0).
+It is a general-purpose database file format present in various _RGGS_ games, being primarily used for the **Dragon Engine** databases.
 
-Basic usage information for the current (unfinished) version may be provided through the [wiki](../../wiki/) and it will be updated on a best effort basis.
+<br/>
+
+## Usage
+
+Please refer to the [project site](https://ret-hz.github.io/LibARMP) for examples and API documentation.
 
 <br/>
 
@@ -30,6 +34,7 @@ Exemptions:
 
 Many thanks to the following, in no particular order, for their contributions to the project:
 
+* [aposteriorist](https://github.com/aposteriorist) for his significant contributions with research and the implementation of various features
 * [SlowpokeVG](https://github.com/SlowpokeVG) for the initial research of the **armp** format
 * [Kent](https://github.com/Constasis) for the LibARMP project logo and graphics
 * [Jhrino](https://github.com/Fronkln) for testing and suggesting API improvements
