@@ -354,6 +354,41 @@ namespace LibARMP.UnitTests
 
 
         [TestMethod]
+        public void ArmpTable_SetIndexer()
+        {
+            ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
+            ArmpTable table = armp.GetMainTable();
+            ArmpTableIndexer indexer = new ArmpTableIndexer(table);
+            indexer.SetStorageMode(StorageMode.Structured);
+            indexer.AddEntry("value").SetValue("0", (UInt32)64);
+
+            table.SetIndexer(indexer);
+
+            Assert.AreSame(indexer, table.Indexer);
+            Assert.IsTrue(table.TableInfo.HasIndexerTable);
+            Assert.AreEqual(StorageMode.Column, table.Indexer.TableInfo.StorageMode);
+
+            armp = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp));
+            table = armp.GetMainTable();
+
+            Assert.IsTrue(table.TableInfo.HasIndexerTable);
+            Assert.IsNotNull(table.Indexer);
+            Assert.AreEqual((UInt32)64, table.Indexer.GetEntry("value").GetValue<UInt32>("0"));
+
+            table.SetIndexer(null);
+
+            Assert.IsNull(table.Indexer);
+            Assert.IsFalse(table.TableInfo.HasIndexerTable);
+
+            armp = ArmpFileReader.ReadARMP(ArmpFileWriter.WriteARMPToArray(armp));
+            table = armp.GetMainTable();
+
+            Assert.IsNull(table.Indexer);
+            Assert.IsFalse(table.TableInfo.HasIndexerTable);
+        }
+
+
+        [TestMethod]
         public void ArmpTable_GetAllEntries()
         {
             ARMP armp = ArmpFileReader.ReadARMP(TestFiles.v2AllTypesModeColumn);
