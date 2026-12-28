@@ -245,10 +245,10 @@ namespace LibARMP
         public bool HasColumnNames { get; internal set; }
 
         /// <summary>
-        /// Gets or sets the boolean indicating if the table has a structure per entry with member types.
+        /// Gets a boolean indicating if the table has a structure per entry with member types.
         /// </summary>
         /// <remarks><para><b>DRAGON ENGINE ONLY</b></para></remarks>
-        internal bool HasMemberInfo { get; set; }
+        public bool HasMemberInfo { get; internal set; }
 
         /// <summary>
         /// Gets a boolean indicating if the table has validity flags for entries.
@@ -269,10 +269,10 @@ namespace LibARMP
         public bool HasOrderedColumns { get; internal set; }
 
         /// <summary>
-        /// Gets or sets the boolean indicating if the table has flags indicating if cells are blank.
+        /// Gets a boolean indicating if the table contains flags marking blank cells.
         /// </summary>
         /// <remarks><para><b>DRAGON ENGINE ONLY</b></para></remarks>
-        internal bool HasBlankCellFlags { get; set; }
+        public bool HasBlankCellFlags { get; internal set; }
 
         /// <summary>
         /// Gets a boolean indicating if the table has additional field info (varies between format versions).
