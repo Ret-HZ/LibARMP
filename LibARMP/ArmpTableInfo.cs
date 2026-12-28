@@ -87,7 +87,7 @@ namespace LibARMP
         public Int32 DefaultColumnID { get; internal set; }
 
         /// <summary>
-        /// Gets the table ID (Int24).
+        /// Gets or sets the table ID (Int24).
         /// </summary>
         /// <remarks><para><b>DRAGON ENGINE V2 ONLY</b></para></remarks>
         public Int32 TableID { get; set; }
