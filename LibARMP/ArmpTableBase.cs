@@ -845,7 +845,7 @@ namespace LibARMP
             column.IsValid = true;
             if (armpType.IsArray) column.Children = new List<ArmpTableColumn>();
 
-            if (TableInfo.HasMemberInfo)
+            if (TableInfo.HasMemberInfo && TableInfo.FormatVersion == Version.DragonEngineV2)
             {
                 ArmpMemberInfo info = new ArmpMemberInfo()
                 {
