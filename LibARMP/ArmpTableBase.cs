@@ -850,12 +850,12 @@ namespace LibARMP
                 ArmpMemberInfo info = new ArmpMemberInfo()
                 {
                     Type = armpType,    // Fine for now but not strictly correct
-                    Position = -1,
+                    Position = 0,
                 };
                 StructureSpec.Add(info);
                 column.MemberInfo = info;
                 info.Column = column;
-                if (StructurePacked) StructurePacked = !column.IsValid;
+                StructurePacked = false;
             }
 
             Columns.Add(column);
